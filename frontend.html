@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Accounts</title>
+</head>
+<body>
+
+    <h2>Account Details</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Account Holder</th>
+                <th>Balance</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+    <script>
+
+        async function loadData() {
+
+            // API Call
+            const response = await fetch("http://localhost:5209/api/accounts");
+
+            // Convert JSON
+            const data = await response.json();
+
+            // Get Table Body
+            const tableBody = document.getElementById("tableBody");
+
+            // Loop Through Data
+            data.forEach(account => {
+
+                let row = `
+                    <tr>
+                        <td>${account.id}</td>
+                        <td>${account.accountHolder}</td>
+                        <td>${account.balance}</td>
+                    </tr>
+                `;
+
+                // Add Row to Table
+                tableBody.innerHTML += row;
+            });
+        }
+
+        // Load Data When Page Opens
+        loadData();
+
+    </script>
+
+</body>
+</html>
